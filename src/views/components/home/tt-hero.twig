@@ -1,0 +1,31 @@
+{#
+| Variable                | Type    | Description                                |
+|-------------------------|---------|--------------------------------------------|
+| component.eyebrow       | ?string | small line above the title                 |
+| component.title         | ?string |                                            |
+| component.description   | ?string |                                            |
+| component.button_text   | ?string |                                            |
+| component.button_url    | string  |                                            |
+| component.image         | string  | tall arch photo                            |
+| component.image_small   | ?string | small arch photo                           |
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-tt-hero" class="s-block tt-hero">
+    <div class="container tt-hero__grid">
+        <div class="tt-hero__copy">
+            {% if component.eyebrow %}<p class="tt-eyebrow">{{ component.eyebrow }}</p>{% endif %}
+            <h1 class="tt-display tt-hero__title">{{ component.title }}</h1>
+            {% if component.description %}<p class="tt-hero__text">{{ component.description }}</p>{% endif %}
+            {% if component.button_text and component.button_url %}
+                <a class="tt-btn" href="{{ component.button_url }}">{{ component.button_text }}</a>
+            {% endif %}
+        </div>
+        <div class="tt-hero__art" aria-hidden="true">
+            {% if component.image %}
+                <div class="tt-arch tt-arch--tall"><img src="{{ component.image }}" alt="" width="300" height="440" fetchpriority="high"></div>
+            {% endif %}
+            {% if component.image_small %}
+                <div class="tt-arch tt-arch--tiny"><img src="{{ component.image_small }}" alt="" width="170" height="226" loading="lazy"></div>
+            {% endif %}
+        </div>
+    </div>
+</section>

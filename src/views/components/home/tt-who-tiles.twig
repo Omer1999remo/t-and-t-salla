@@ -1,0 +1,24 @@
+{#
+| Variable                      | Type     | Description                     |
+|-------------------------------|----------|---------------------------------|
+| component.title               | ?string  | section heading                 |
+| component.tiles               | object[] | 1 to 4 tiles                    |
+| component.tiles[].title       | string   |                                 |
+| component.tiles[].description | ?string  |                                 |
+| component.tiles[].url         | string   |                                 |
+| component.tiles[].image       | ?string  |                                 |
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-tt-tiles" class="s-block container tt-tiles">
+    {% if component.title %}<h2 class="tt-display tt-tiles__title">{{ component.title }}</h2>{% endif %}
+    <div class="tt-tiles__grid" style="--tt-cols: {{ component.tiles|length > 3 ? 4 : component.tiles|length }}">
+        {% for tile in component.tiles %}
+            <a class="tt-tile" href="{{ tile.url }}">
+                <h3 class="tt-display">{{ tile.title }}</h3>
+                {% if tile.description %}<p>{{ tile.description }}</p>{% endif %}
+                {% if tile.image %}
+                    <span class="tt-tile__img"><img src="{{ tile.image }}" alt="" loading="lazy" width="240" height="320"></span>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+</section>

@@ -1,0 +1,23 @@
+{#
+| Variable              | Type    | Description |
+|-----------------------|---------|-------------|
+| component.title       | string  |             |
+| component.description | ?string |             |
+| component.button_text | ?string |             |
+| component.button_url  | string  |             |
+| component.image       | ?string |             |
+#}
+<section component-id="{{ componentId }}" data-testid="store-home-tt-gift" class="s-block tt-gift">
+    <div class="container tt-gift__grid">
+        <div>
+            <h2 class="tt-display tt-gift__title">{{ component.title }}</h2>
+            {% if component.description %}<p class="tt-gift__text">{{ component.description }}</p>{% endif %}
+            {% if component.button_text and component.button_url %}
+                <a class="tt-btn tt-btn--light" href="{{ component.button_url }}">{{ component.button_text }}</a>
+            {% endif %}
+        </div>
+        {% if component.image %}
+            <div class="tt-gift__img"><img src="{{ component.image }}" alt="" loading="lazy" width="640" height="480"></div>
+        {% endif %}
+    </div>
+</section>
